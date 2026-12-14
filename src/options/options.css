@@ -1,0 +1,95 @@
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.page-head h1 { font-size: 28px; line-height: 1.1; }
+.page-head p { margin: 2px 0 0; color: var(--muted); }
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 20px 12px;
+  margin-bottom: 16px;
+}
+section h2 {
+  font-size: 17px;
+  padding: 10px 0 6px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+section h2 + .row { border-top: 0; }
+.row > span { flex: 1; min-width: 0; }
+.row select { max-width: 260px; }
+.row input[type='url'], .row input[type='password'] { width: 260px; }
+
+fieldset.stacked {
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+/* A floated legend sits inside the fieldset like a normal block. */
+fieldset legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; }
+
+.choice + .choice { margin-top: 8px; }
+.choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.choice:has(input:checked) { border-color: var(--accent); }
+.choice input { margin-top: 4px; accent-color: var(--accent); }
+.choice b { font-weight: 500; }
+
+textarea { width: 100%; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; margin-bottom: 8px; }
+
+.hint { color: var(--muted); font-size: 12.5px; margin: 8px 0; }
+
+[hidden] { display: none !important; }
+
+.page-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 4px 4px 0;
+}
+.page-foot .spacer { flex: 1; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 12px);
+  background: var(--fg);
+  color: var(--bg);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }

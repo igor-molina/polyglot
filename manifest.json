@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "short_name": "Polyglot",
+  "description": "__MSG_extDescription__",
+  "version": "0.1.0",
+  "default_locale": "en",
+
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+
+  "background": {
+    "service_worker": "src/background/index.js",
+    "scripts": ["src/background/index.js"],
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file:///*"],
+      "js": ["src/content/styles.js", "src/content/content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+
+  "action": {
+    "default_title": "Polyglot",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+
+  "commands": {
+    "lookup-selection": {
+      "suggested_key": { "default": "Alt+Shift+L" },
+      "description": "__MSG_commandLookup__"
+    }
+  },
+
+  "permissions": ["storage", "contextMenus", "activeTab"],
+
+  "host_permissions": [
+    "https://*.wikipedia.org/*",
+    "https://*.wiktionary.org/*",
+    "https://cxserver.wikimedia.org/*",
+    "https://api.mymemory.translated.net/*"
+  ],
+
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "polyglot@polyglot-extension",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["websiteContent"]
+      }
+    }
+  }
+}

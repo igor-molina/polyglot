@@ -1,0 +1,35 @@
+body {
+  width: 300px;
+  padding: 14px 16px 16px;
+  background: var(--surface);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+h1 { font-size: 19px; }
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  cursor: pointer;
+}
+.row > span { min-width: 0; }
+#site { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.hint {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin: 4px 0 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+footer button { width: 100%; }

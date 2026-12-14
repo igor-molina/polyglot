@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polyglot · preview</title>
+    <style>
+      body { font: 17px/1.6 Georgia, serif; max-width: 720px; margin: 0 auto; padding: 24px; color: #222; background: #fbfaf7; }
+      .bar { font: 13px system-ui, sans-serif; display: flex; gap: 12px; flex-wrap: wrap; padding: 10px 12px; background: #eee9df; border-radius: 10px; margin-bottom: 24px; }
+      .bar label { display: flex; gap: 6px; align-items: center; }
+      h2 { font-size: 13px; font-family: system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: #888; margin: 28px 0 4px; }
+      mark { background: #fff1c2; }
+    </style>
+    <script>
+      // Surface script errors on the page itself (handy in headless screenshots).
+      const report = (message) => {
+        const log = document.getElementById('errors') || document.body.appendChild(Object.assign(document.createElement('pre'), { id: 'errors' }));
+        log.textContent += message + '\n';
+      };
+      addEventListener('error', (e) => report(`${e.message} @ ${e.filename}:${e.lineno}`));
+      addEventListener('unhandledrejection', (e) => report(`Unhandled: ${e.reason?.stack || e.reason}`));
+    </script>
+    <script type="module" src="shim.js"></script>
+  </head>
+  <body>
+    <div class="bar">
+      <label>UI <select data-param="locale"><option value="pt_BR">pt_BR</option><option value="en">en</option><option value="es">es</option></select></label>
+      <label>Theme <select data-param="theme"><option>auto</option><option>light</option><option>sepia</option><option>dark</option></select></label>
+      <label>Trigger <select data-param="trigger"><option>icon</option><option>auto</option><option>modifier</option></select></label>
+      <label>Size <select data-param="size"><option>small</option><option selected>medium</option><option>large</option></select></label>
+    </div>
+
+    <p>Select any text below. Highlighted words are good test cases.</p>
+
+    <h2>English</h2>
+    <p>The <mark id="w-ephemeral">ephemeral</mark> beauty of cherry blossoms has inspired poets for centuries, and
+      <mark id="w-photosynthesis">photosynthesis</mark> keeps those trees alive.</p>
+
+    <h2>Português</h2>
+    <p lang="pt-BR">A <mark id="w-saudade">saudade</mark> é uma palavra que muitos dizem não ter tradução exata.
+      <span id="s-pt">Ela descreve a falta que sentimos de algo ou alguém que amamos.</span></p>
+
+    <h2>日本語</h2>
+    <p lang="ja"><mark id="w-neko">猫</mark>は<mark id="w-komorebi">木漏れ日</mark>の中で眠っています。</p>
+
+    <h2>Deutsch</h2>
+    <p lang="de">Die <mark id="w-schadenfreude">Schadenfreude</mark> ist ein typisch deutsches Wort.</p>
+
+    <h2>العربية</h2>
+    <p lang="ar" dir="rtl">ذهبت إلى <mark id="w-maktaba">المكتبة</mark> لأقرأ كتابا جديدا.</p>
+
+    <h2>Русский</h2>
+    <p lang="ru"><mark id="w-toska">Тоска</mark> — одно из самых сложных русских слов.</p>
+  </body>
+</html>

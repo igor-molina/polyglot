@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polyglot</title>
+    <link rel="stylesheet" href="../shared/page.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header class="page-head">
+        <img src="../../icons/icon-48.png" alt="" width="40" height="40" />
+        <div>
+          <h1>Polyglot</h1>
+          <p data-i18n="optionsSubtitle"></p>
+        </div>
+      </header>
+
+      <section>
+        <h2 data-i18n="sectionGeneral"></h2>
+        <label class="row switch">
+          <span data-i18n="optEnabled"></span>
+          <input type="checkbox" data-setting="enabled" />
+        </label>
+
+        <fieldset class="row stacked">
+          <legend data-i18n="optTrigger"></legend>
+          <label class="choice">
+            <input type="radio" name="trigger" value="icon" data-setting="trigger" />
+            <span><b data-i18n="triggerIcon"></b><small data-i18n="triggerIconHint"></small></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="trigger" value="auto" data-setting="trigger" />
+            <span><b data-i18n="triggerAuto"></b><small data-i18n="triggerAutoHint"></small></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="trigger" value="modifier" data-setting="trigger" />
+            <span><b data-i18n="triggerModifier"></b><small data-i18n="triggerModifierHint"></small></span>
+          </label>
+        </fieldset>
+
+        <label class="row" data-show-when="trigger=modifier">
+          <span data-i18n="optModifierKey"></span>
+          <select data-setting="modifierKey">
+            <option value="alt">Alt / Option</option>
+            <option value="ctrl">Ctrl</option>
+            <option value="shift">Shift</option>
+            <option value="meta">⌘ / Win</option>
+          </select>
+        </label>
+
+        <p class="hint" data-i18n="shortcutHint"></p>
+      </section>
+
+      <section>
+        <h2 data-i18n="sectionLanguages"></h2>
+        <label class="row">
+          <span>
+            <span data-i18n="optTargetLang"></span>
+            <small data-i18n="optTargetLangHint"></small>
+          </span>
+          <select data-setting="targetLang" data-languages></select>
+        </label>
+        <label class="row">
+          <span>
+            <span data-i18n="optSecondaryLang"></span>
+            <small data-i18n="optSecondaryLangHint"></small>
+          </span>
+          <select data-setting="secondaryLang" data-languages></select>
+        </label>
+      </section>
+
+      <section>
+        <h2 data-i18n="sectionTabs"></h2>
+        <label class="row switch">
+          <span><span data-i18n="tabDictionary"></span><small data-i18n="tabDictionaryHint"></small></span>
+          <input type="checkbox" data-setting="tabs.dictionary" />
+        </label>
+        <label class="row switch">
+          <span><span data-i18n="tabWikipedia"></span><small data-i18n="tabWikipediaHint"></small></span>
+          <input type="checkbox" data-setting="tabs.wikipedia" />
+        </label>
+        <label class="row switch">
+          <span><span data-i18n="tabTranslation"></span><small data-i18n="tabTranslationHint"></small></span>
+          <input type="checkbox" data-setting="tabs.translation" />
+        </label>
+      </section>
+
+      <section>
+        <h2 data-i18n="sectionTranslation"></h2>
+        <label class="row">
+          <span data-i18n="optProvider"></span>
+          <select data-setting="translationProvider">
+            <option value="auto" data-i18n="providerAuto"></option>
+            <option value="mint">Wikimedia MinT</option>
+            <option value="mymemory">MyMemory</option>
+            <option value="libretranslate">LibreTranslate</option>
+          </select>
+        </label>
+        <div data-show-when="translationProvider=libretranslate">
+          <label class="row">
+            <span data-i18n="optLibreUrl"></span>
+            <input type="url" placeholder="https://libretranslate.com" data-setting="libreTranslateUrl" data-lazy />
+          </label>
+          <label class="row">
+            <span data-i18n="optLibreKey"></span>
+            <input type="password" autocomplete="off" data-setting="libreTranslateKey" data-lazy />
+          </label>
+          <div class="row">
+            <span class="hint" data-i18n="optLibrePermissionHint"></span>
+            <button type="button" id="grant-libre" data-i18n="optLibreGrant"></button>
+          </div>
+        </div>
+        <p class="hint" data-i18n="providerPrivacyHint"></p>
+      </section>
+
+      <section>
+        <h2 data-i18n="sectionAppearance"></h2>
+        <label class="row">
+          <span data-i18n="optTheme"></span>
+          <select data-setting="theme">
+            <option value="auto" data-i18n="themeAuto"></option>
+            <option value="light" data-i18n="themeLight"></option>
+            <option value="sepia" data-i18n="themeSepia"></option>
+            <option value="dark" data-i18n="themeDark"></option>
+          </select>
+        </label>
+        <label class="row">
+          <span data-i18n="optFontSize"></span>
+          <select data-setting="fontSize">
+            <option value="small" data-i18n="sizeSmall"></option>
+            <option value="medium" data-i18n="sizeMedium"></option>
+            <option value="large" data-i18n="sizeLarge"></option>
+          </select>
+        </label>
+      </section>
+
+      <section>
+        <h2 data-i18n="sectionSites"></h2>
+        <p class="hint" data-i18n="optDisabledSitesHint"></p>
+        <textarea rows="4" spellcheck="false" placeholder="example.com" data-setting="disabledSites" data-lazy></textarea>
+      </section>
+
+      <footer class="page-foot">
+        <button type="button" id="reset" class="link" data-i18n="resetSettings"></button>
+        <span class="spacer"></span>
+        <span data-i18n="sourcesCredit"></span>
+      </footer>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
