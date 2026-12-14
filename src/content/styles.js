@@ -126,6 +126,7 @@ button:focus-visible, a:focus-visible {
 .term.long {
   font-size: 1.05em;
   font-weight: 500;
+  line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Polyglot · store screenshots</title>
+    <style>
+      body { margin: 0; background: #f3f1ec; color: #24252a; font: 17px/1.75 Georgia, 'Times New Roman', serif; }
+      article { width: 640px; margin: 0 auto; padding: 22px 36px; background: #fff; min-height: 100vh; box-sizing: border-box; }
+      h1 { font-size: 22px; margin: 0 0 6px; }
+      p { margin: 0 0 12px; }
+      article > div { display: none; }
+    </style>
+    <script type="module" src="shim.js"></script>
+  </head>
+  <body>
+    <article>
+      <div id="garden">
+        <h1>A quiet season</h1>
+        <p>The blossoms are <span id="w-ephemeral">ephemeral</span>, lasting little more than a week before the wind carries them away.</p>
+        <p>Every spring, families gather under the trees to share a meal and watch the petals fall. Some bring paper and ink; others simply sit, saying very little, until the evening turns cold.</p>
+        <p>Gardeners say the short life of the flower is what makes people return year after year.</p>
+      </div>
+      <div id="leaves">
+        <h1>How a tree eats</h1>
+        <p>Leaves turn light into food through <span id="w-photosynthesis">photosynthesis</span>, a process that also releases oxygen.</p>
+        <p>On a bright day, a mature tree works without pause from dawn to dusk. The sugar it makes travels down the trunk to the roots, where part of it is stored for winter.</p>
+        <p>When the days grow shorter, the green fades and the other colours appear.</p>
+      </div>
+      <div id="fr" lang="fr">
+        <h1>Le marché du samedi</h1>
+        <p><span id="s-fr">Chaque samedi matin, la petite place se remplit de fleurs, de fromages et de voix joyeuses.</span></p>
+        <p>Les habitants arrivent tôt, un panier au bras. On discute du temps, on goûte les premières fraises et l'on repart rarement les mains vides.</p>
+      </div>
+    </article>
+    <script>
+      const scene = new URLSearchParams(location.search).get('scene') || 'garden';
+      document.getElementById(scene).style.display = 'block';
+    </script>
+  </body>
+</html>

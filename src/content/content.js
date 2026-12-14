@@ -148,7 +148,10 @@
     let raw = '';
     let anchor = null; // a Range, or the text field holding the selection
 
-    if (active && (active.tagName === 'TEXTAREA' || (active.tagName === 'INPUT' && /^(text|search|url)?$/i.test(active.type)))) {
+    // Passwords, e-mail addresses, phone numbers and the like are never read.
+    if (active?.tagName === 'INPUT' && !/^(text|search|url|button|submit|checkbox|radio)$/i.test(active.type)) return null;
+
+    if (active && (active.tagName === 'TEXTAREA' || (active.tagName === 'INPUT' && /^(text|search|url)$/i.test(active.type)))) {
       try {
         raw = active.value.slice(active.selectionStart, active.selectionEnd);
       } catch {

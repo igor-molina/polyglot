@@ -48,6 +48,7 @@ def main():
         out = os.path.join(dist, f"polyglot-{version}-{target}.zip")
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
             zf.writestr("manifest.json", json.dumps(manifest_for(target, manifest), indent=2, ensure_ascii=False))
+            zf.write(os.path.join(ROOT, "LICENSE"), "LICENSE")
             for path, arcname in files():
                 zf.write(path, arcname)
         print("wrote", os.path.relpath(out, ROOT))

@@ -69,10 +69,12 @@ Fluxo: o content script detecta a seleção e pede ao background `detect` e depo
 
 ## Antes de publicar
 
-- Escolher uma licença e adicionar um `LICENSE`.
-- Trocar o id do Firefox (`browser_specific_settings.gecko.id`) por um definitivo.
-- Escrever uma política de privacidade: Chrome Web Store e AMO exigem uma, porque o texto selecionado é enviado a serviços de terceiros.
-- Testar o fluxo de permissão do LibreTranslate no Firefox.
+- Testar a extensão instalada no Chrome e no Firefox, inclusive o fluxo de permissão do LibreTranslate.
+- Seguir o roteiro em [store/PUBLICAR.md](store/PUBLICAR.md).
+
+## Licença
+
+[MIT](LICENSE). Política de privacidade em [PRIVACY.md](PRIVACY.md).
 
 ## Próximos passos sugeridos
 

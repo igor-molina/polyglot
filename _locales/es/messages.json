@@ -1,6 +1,6 @@
 {
   "extName": { "message": "Polyglot" },
-  "extDescription": { "message": "Selecciona un texto en cualquier sitio para ver su definición, Wikipedia y traducción, como en Kindle. Cientos de idiomas." },
+  "extDescription": { "message": "Selecciona un texto en cualquier sitio para ver su definición, Wikipedia y traducción. Cientos de idiomas." },
   "commandLookup": { "message": "Consultar el texto seleccionado" },
   "contextMenuLookup": { "message": "Consultar \"%s\" en Polyglot" },
 
@@ -31,7 +31,7 @@
   "triggerIcon": { "message": "Icono junto a la selección" },
   "triggerIconHint": { "message": "Aparece un botón discreto; haz clic para consultar." },
   "triggerAuto": { "message": "Abrir automáticamente" },
-  "triggerAutoHint": { "message": "La tarjeta se abre en cuanto seleccionas un texto, como en Kindle." },
+  "triggerAutoHint": { "message": "La tarjeta se abre en cuanto seleccionas un texto." },
   "triggerModifier": { "message": "Manteniendo una tecla" },
   "triggerModifierHint": { "message": "Se abre solo si mantienes una tecla pulsada mientras seleccionas." },
   "optModifierKey": { "message": "Tecla" },
